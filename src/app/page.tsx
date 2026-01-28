@@ -1,65 +1,142 @@
-import Image from "next/image";
+"use client"
+
+import Image from "next/image"
+import Link from "next/link"
+import { motion } from "framer-motion"
+import { Camera, Bell, ChefHat, ArrowRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 export default function Home() {
+  const fadeIn = {
+    initial: { opacity: 0, y: 20 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.6 }
+  }
+
+  const stagger = {
+    animate: {
+      transition: {
+        staggerChildren: 0.2
+      }
+    }
+  }
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="flex flex-col min-h-screen pb-24 bg-background overflow-hidden relative">
+      {/* Header */}
+      <header className="flex items-center justify-between px-6 py-5 sticky top-0 z-10 bg-background/80 backdrop-blur-md border-b border-border/40">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white">
+            <Camera size={18} />
+          </div>
+          <span className="font-bold text-lg tracking-tight">냉파고수</span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </header>
+
+      {/* Hero Section */}
+      <section className="px-6 pt-10 pb-12 flex flex-col items-center text-center">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="relative w-full aspect-square max-w-[320px] mb-8"
+        >
+          {/* Gradient Blob for premium feel */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-green-100 rounded-full blur-3xl opacity-50 -z-10" />
+
+          <Image
+            src="/hero.png"
+            alt="Smartphone scanning refrigerator"
+            fill
+            className="object-contain drop-shadow-2xl"
+            priority
+          />
+        </motion.div>
+
+        <motion.h1
+          variants={fadeIn}
+          initial="initial"
+          animate="animate"
+          className="text-3xl font-bold leading-tight text-foreground mb-3"
+        >
+          냉장고 파먹기,<br />
+          <span className="text-primary">AI로 3초 만에</span>
+        </motion.h1>
+
+        <motion.p
+          variants={fadeIn}
+          initial="initial"
+          animate="animate"
+          transition={{ delay: 0.2 }}
+          className="text-muted-foreground text-lg leading-relaxed"
+        >
+          냉장고 사진 한 장으로 시작하는<br />
+          미니멀 키친 라이프
+        </motion.p>
+      </section>
+
+      {/* Features Section */}
+      <motion.section
+        variants={stagger}
+        initial="initial"
+        whileInView="animate"
+        viewport={{ once: true, margin: "-100px" }}
+        className="px-6 py-10 space-y-12"
+      >
+        <div className="flex items-start gap-5">
+          <div className="bg-green-50 p-3 rounded-2xl flex-shrink-0 text-primary">
+            <Camera size={28} />
+          </div>
+          <div>
+            <h3 className="text-xl font-bold mb-2">식재료 자동 인식</h3>
+            <p className="text-muted-foreground leading-relaxed">
+              영수증이나 냉장고 내부를 찍기만 하세요.<br />AI가 자동으로 정리해드립니다.
+            </p>
+          </div>
         </div>
-      </main>
-    </div>
-  );
+
+        <div className="flex items-start gap-5">
+          <div className="bg-orange-50 p-3 rounded-2xl flex-shrink-0 text-secondary">
+            <Bell size={28} />
+          </div>
+          <div>
+            <h3 className="text-xl font-bold mb-2">유통기한 알림</h3>
+            <p className="text-muted-foreground leading-relaxed">
+              깜빡하기 쉬운 소비기한,<br />놓치지 않게 미리 알려드려요.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-start gap-5">
+          <div className="bg-blue-50 p-3 rounded-2xl flex-shrink-0 text-blue-500">
+            <ChefHat size={28} />
+          </div>
+          <div>
+            <h3 className="text-xl font-bold mb-2">맞춤 레시피 추천</h3>
+            <p className="text-muted-foreground leading-relaxed">
+              지금 있는 재료로 만들 수 있는<br />최적의 요리를 추천받으세요.
+            </p>
+          </div>
+        </div>
+      </motion.section>
+
+      {/* Stat Section (Social Proof) */}
+      <section className="px-6 py-8 mt-4 mb-20">
+        <div className="py-6 border-t border-b border-border text-center">
+          <p className="text-sm text-muted-foreground mb-1">사용자들이 절약한 식재료 비용</p>
+          <p className="text-2xl font-bold text-foreground">₩12,500,000+</p>
+        </div>
+      </section>
+
+      {/* Sticky Bottom CTA */}
+      <div className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background via-background to-transparent z-50 max-w-md mx-auto">
+        <Link href="/onboarding">
+          <Button size="lg" className="w-full text-lg h-14 shadow-lg shadow-primary/20 animate-pulse hover:animate-none">
+            3초 만에 시작하기
+            <ArrowRight className="ml-2 w-5 h-5" />
+          </Button>
+        </Link>
+      </div>
+    </main>
+  )
 }
